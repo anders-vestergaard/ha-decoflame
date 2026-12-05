@@ -1,4 +1,5 @@
 pytest-homeassistant-custom-component==0.13.375
+ruff==0.17.6
 # Requirements of Home Assistant's bluetooth and usb integrations,
 # pinned as in the Home Assistant release the package above tests against
 aiousbwatcher==1.1.2

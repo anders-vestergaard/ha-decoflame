@@ -25,7 +25,7 @@ State is driven by BLE advertisements — no persistent connection required. Con
 
 ## Requirements
 
-- Home Assistant with Bluetooth support
+- Home Assistant 2026.10.0 or newer, with Bluetooth support
 - ESPHome BLE proxy (recommended) or a Bluetooth adapter close to the fireplace
 - Decoflame fireplace with BLE module
 
@@ -92,7 +92,10 @@ Tests use `pytest-homeassistant-custom-component`:
 uv venv --python 3.14 .venv
 uv pip install --python .venv/bin/python -r requirements_test.txt
 .venv/bin/python -m pytest
+.venv/bin/ruff check .
 ```
+
+Every push and pull request runs hassfest, HACS validation, ruff and the tests on GitHub.
 
 ## Roadmap
 

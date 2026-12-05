@@ -68,7 +68,7 @@ async def _discover_gatt_characteristics(
 
             if write_uuid:
                 return write_uuid, read_uuid
-    except Exception as err:
+    except Exception as err:  # noqa: BLE001
         _LOGGER.warning("GATT discovery failed for %s: %s", address, err)
     return None
 

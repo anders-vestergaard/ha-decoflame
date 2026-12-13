@@ -1,0 +1,4 @@
+[lint]
+# Ruff's default rules, except import sorting: it puts the closing parenthesis
+# of a wrapped import on its own line, which the code style does not.
+ignore = ["I001"]

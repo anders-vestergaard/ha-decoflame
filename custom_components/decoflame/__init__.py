@@ -320,7 +320,7 @@ class DecoflameCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                                     is_on,
                                     level,
                                     echo.hex())
-            except (BleakError, asyncio.TimeoutError) as err:
+            except (BleakError, TimeoutError) as err:
                 self._read_failed(attempt_started, f"{type(err).__name__}: {err}")
                 return
             self._mark_contact("GATT read")
@@ -375,7 +375,7 @@ class DecoflameCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         "Characteristic not found (%s) — cleared services cache, retrying once",
                         err)
                     await self._write_command(ble_device, command)
-            except (BleakError, asyncio.TimeoutError) as err:
+            except (BleakError, TimeoutError) as err:
                 self._record_gatt_error(f"{type(err).__name__}: {err}")
                 _LOGGER.debug("send_command %s failed: %s", command.hex(), err)
                 raise HomeAssistantError(
